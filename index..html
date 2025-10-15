@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenant Rent Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>🏠 Malik Saeed Tenant Rent Manager</header>
+
+  <main>
+    <nav>
+      <button id="tenantTab" class="active">Tenants</button>
+      <button id="rentTab">Rents</button>
+      <button id="viewTab">View Records</button>
+    </nav>
+
+    <!-- Tenants Section -->
+    <section id="tenantSection" class="section active">
+      <h2>Add Tenant</h2>
+      <form id="tenantForm">
+        <input type="text" id="tenantName" placeholder="Tenant Name" required>
+        <input type="text" id="roomNo" placeholder="Room / House No" required>
+        <input type="text" id="meterNo" placeholder="Meter No (optional)">
+        <button type="submit">Add Tenant</button>
+      </form>
+
+      <table id="tenantTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>House</th>
+            <th>Meter</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Rent Section -->
+    <section id="rentSection" class="section">
+      <h2>Add Rent Record</h2>
+      <form id="rentForm">
+        <select id="tenantSelect" required></select>
+        <input type="month" id="rentMonth" required>
+        <input type="number" id="rentAmount" placeholder="Rent Amount (PKR)" required>
+        <select id="rentStatus">
+          <option value="Unpaid">Unpaid</option>
+          <option value="Paid">Paid</option>
+        </select>
+        <button type="submit">Add Rent</button>
+      </form>
+    </section>
+
+    <!-- View Section -->
+    <section id="viewSection" class="section">
+      <h2>Tenant Rent Records</h2>
+      <div class="view-controls">
+        <select id="tenantViewSelect">
+          <option value="">Select Tenant</option>
+        </select>
+        <button id="refreshView" class="refresh-btn">Refresh</button>
+      </div>
+
+      <div class="totals" id="totalsWrap" style="display:none">
+        <div class="total-card">Paid: <span id="prevTotalPaid" class="paid-total">₨ 0</span></div>
+        <div class="total-card">Unpaid: <span id="prevTotalUnpaid" class="unpaid-total">₨ 0</span></div>
+        <div class="total-card">Overall: <span id="overallTotal">₨ 0</span></div>
+      </div>
+
+      <table id="rentTable">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Amount (PKR)</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
