@@ -1,11 +1,12 @@
 const CACHE_NAME = "rent-manager-cache-v1";
+
 const urlsToCache = [
   "./",
-  "./index.html",
-  "./style.css",
-  "./script.js",
-  "./rent.png",
-  "./rent.png"
+  "index.html",
+  "style.css",
+  "script.js",
+  "rent.png",
+  "manifest.json"
 ];
 
 // Install service worker and cache assets
